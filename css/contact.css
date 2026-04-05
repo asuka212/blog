@@ -1,0 +1,307 @@
+/* ================================= */
+/* 联系页面 - 头部与布局 */
+/* ================================= */
+.contact-hero {
+    padding: 160px 5% 100px;
+    background: radial-gradient(circle at top right, #fffcf9, #fff0f0 100%);
+    min-height: calc(100vh - 100px); /* 减去页脚大约高度 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contact-header {
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+    z-index: 2;
+}
+
+.title-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.page-title {
+    font-size: 3.5rem;
+    color: var(--text-color);
+    letter-spacing: -1px;
+}
+
+.page-subtitle {
+    font-size: 1.2rem;
+    color: #8c7c81;
+    font-weight: 600;
+}
+
+/* 图标浮动动画 */
+.float-anim {
+    animation: bounce 3s infinite ease-in-out;
+}
+
+.float-anim.delay-1 {
+    animation-delay: 1.5s;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* ================================= */
+/* 联系页面 - 主体区域结构 */
+/* ================================= */
+.contact-wrapper {
+    display: flex;
+    gap: 40px;
+    max-width: 1200px;
+    width: 100%;
+    background: var(--white);
+    border-radius: 40px;
+    box-shadow: 0 20px 50px rgba(255, 183, 178, 0.15);
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+    border: 3px solid #fffcf9;
+}
+
+/* ================================= */
+/* 左侧联系信息卡片 */
+/* ================================= */
+.contact-sidebar {
+    flex: 1;
+    background: linear-gradient(145deg, var(--primary-color), #ff9e99);
+    border-radius: 30px;
+    padding: 50px 40px;
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-sidebar::before {
+    content: '';
+    position: absolute;
+    bottom: -50px;
+    right: -50px;
+    width: 200px;
+    height: 200px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+}
+
+.contact-sidebar::after {
+    content: '';
+    position: absolute;
+    top: 50px;
+    left: -30px;
+    width: 100px;
+    height: 100px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+}
+
+.sidebar-header h3 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.sidebar-header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin-bottom: 40px;
+}
+
+.contact-info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    position: relative;
+    z-index: 1;
+}
+
+.info-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.icon-wrap {
+    width: 50px;
+    height: 50px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    backdrop-filter: blur(5px);
+    transition: transform 0.3s, background 0.3s;
+}
+
+.info-card:hover .icon-wrap {
+    transform: scale(1.1) rotate(5deg);
+    background: rgba(255,255,255,0.3);
+}
+
+.info-text span {
+    display: block;
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-bottom: 3px;
+    font-weight: 600;
+}
+
+.info-text p {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* ================================= */
+/* 右侧留言表单 */
+/* ================================= */
+.contact-form-area {
+    flex: 1.8;
+    padding: 40px 40px 40px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-row .input-group {
+    flex: 1;
+}
+
+.input-group {
+    margin-bottom: 25px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #6d5b61;
+    margin-bottom: 10px;
+    padding-left: 5px;
+}
+
+/* 输入框包装器，用于放置 SVG 图标 */
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper input,
+.input-wrapper textarea {
+    width: 100%;
+    padding: 16px 20px 16px 55px; /* 左侧留出图标空间 */
+    background: #fdf5f6;
+    border: 2px solid transparent;
+    border-radius: 15px;
+    font-family: inherit;
+    font-size: 1.05rem;
+    color: var(--text-color);
+    outline: none;
+    transition: all 0.3s ease;
+    resize: vertical;
+}
+
+.input-icon {
+    position: absolute;
+    left: 20px;
+    color: #bfa5ac;
+    transition: color 0.3s ease;
+    z-index: 1;
+}
+
+.textarea-wrapper .input-icon {
+    top: 20px; /* 文本框图标靠上 */
+}
+
+/* 输入框交互状态 */
+.input-wrapper input:focus,
+.input-wrapper textarea:focus {
+    background: var(--white);
+    border-color: var(--primary-color);
+    box-shadow: 0 5px 15px rgba(255, 183, 178, 0.15);
+}
+
+.input-wrapper input:focus + .input-icon,
+.input-wrapper textarea:focus + .input-icon,
+.input-wrapper input:focus ~ .input-icon,
+.input-wrapper textarea:focus ~ .input-icon {
+    color: var(--primary-color);
+}
+
+/* 如果使用 placeholder 伪类也可以改颜色 */
+::placeholder {
+    color: #c9babb;
+}
+
+/* 提交按钮 */
+.submit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    margin-top: 10px;
+}
+
+.submit-btn .send-icon {
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.submit-btn:hover .send-icon {
+    transform: translate(5px, -5px);
+}
+
+/* ================================= */
+/* 响应式调整 */
+/* ================================= */
+@media (max-width: 900px) {
+    .contact-wrapper {
+        flex-direction: column;
+        padding: 15px;
+        gap: 0;
+    }
+
+    .contact-sidebar {
+        border-radius: 25px 25px 0 0;
+        padding: 40px 30px;
+    }
+
+    .contact-form-area {
+        padding: 40px 20px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .page-title {
+        font-size: 2.8rem;
+    }
+
+    .title-wrapper {
+        gap: 10px;
+    }
+
+    .title-icon {
+        width: 30px;
+        height: 30px;
+    }
+}
